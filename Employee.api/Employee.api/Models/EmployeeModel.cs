@@ -16,7 +16,6 @@ namespace Employee.api.Models
         public string contactNo { get; set; } = string.Empty;
         [Required, MaxLength(100)]
         public string email { get; set; } = string.Empty;
-        public string? phone { get; set; }
         [Required]
         public string city { get; set; } = string.Empty;
         [Required]

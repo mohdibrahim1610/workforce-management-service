@@ -232,7 +232,6 @@ namespace Employee.api.Controllers
                 employee.name = model.name;
                 employee.contactNo = model.contactNo;
                 employee.email = model.email;
-                employee.phone = model.phone;
                 employee.city = model.city;
                 employee.state = model.state;
                 employee.pincode = model.pincode;

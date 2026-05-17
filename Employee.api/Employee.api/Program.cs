@@ -25,7 +25,7 @@ app.UseCors("AllowAll");
 
 // Configure the HTTP request pipeline.
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirectmion();
 
 app.UseAuthorization();
 
