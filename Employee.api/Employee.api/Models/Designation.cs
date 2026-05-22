@@ -3,7 +3,7 @@
 
     namespace Employee.api.Models
     {
-        [Table("disgnationTbl")]
+        [Table("designationTbl")]
         public class Designation
         {
             [Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]

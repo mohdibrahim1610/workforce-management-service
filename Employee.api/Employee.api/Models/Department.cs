@@ -7,17 +7,10 @@ namespace Employee.api.Models
     public class Department
     {
         [Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        [Column("departmentId")]
-        public int Id { get; set; }
+        public int departmentId { get; set; }  // ← match DB column name
 
-        [Required, MaxLength(50)]
-        [Column("departmentName")]
-        public string Name { get; set; } = string.Empty;
+        public string departmentName { get; set; } = string.Empty; // ← not "Name"
 
-        [Column("isActive")]
-        public bool IsActive { get; set; }
-
-        // If your controller needs a Description, add it here and add the column to DB or make it ignored.
-        // public string? Description { get; set; }
+        public bool isActive { get; set; }
     }
 }

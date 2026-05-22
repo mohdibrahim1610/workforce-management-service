@@ -18,48 +18,41 @@ namespace Employee.api.Controllers
 
         // ===================== CREATE =====================
 
-        [HttpPost]
+        [HttpPost("CreateDesignation")]
         public async Task<IActionResult> CreateDesignation([FromBody] Designation model)
         {
             try
             {
-                // Model Validation
                 if (!ModelState.IsValid)
                 {
                     return BadRequest(ModelState);
                 }
 
-                // Duplicate Check
                 bool isExist = await _Context.Designation
                     .AnyAsync(x => x.designationName == model.designationName);
 
                 if (isExist)
                 {
-                    return BadRequest(new
-                    {
-                        message = "Designation already exists"
-                    });
+                    return BadRequest(new { message = "Designation already exists" });
                 }
 
                 await _Context.Designation.AddAsync(model);
                 await _Context.SaveChangesAsync();
 
-                return Ok(new
-                {
-                    message = "Designation created successfully",
-                    data = model
-                });
+                return Ok(new { message = "Designation created successfully", data = model });
             }
             catch (Exception ex)
             {
+                // ↓ Replace your existing catch with this
                 return StatusCode(500, new
                 {
                     message = "Error while creating designation",
-                    error = ex.Message
+                    error = ex.Message,
+                    inner = ex.InnerException?.Message,             // ← add
+                    inner2 = ex.InnerException?.InnerException?.Message  // ← add
                 });
             }
         }
-
         // ===================== GET ALL =====================
 
         [HttpGet]
@@ -67,7 +60,18 @@ namespace Employee.api.Controllers
         {
             try
             {
-                var data = await _Context.Designation.ToListAsync();
+                var data = await _Context.Designation
+                    .Join(_Context.Department,
+                        d => d.departmentId,
+                        dep => dep.departmentId,           // ← dep.Id (not departmentId)
+                        (d, dep) => new
+                        {
+                            d.designationId,
+                            d.departmentId,
+                            d.designationName,
+                            departmentName = dep.departmentName    // ← dep.Name (not dep.departmentName)
+                        })
+                    .ToListAsync();
 
                 return Ok(data);
             }

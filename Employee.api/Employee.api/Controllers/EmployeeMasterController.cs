@@ -70,7 +70,7 @@ namespace Employee.api.Controllers
 
         // ===================== CREATE EMPLOYEE =====================
 
-        [HttpPost]
+        [HttpPost("CreateEmployee")]
         public async Task<IActionResult> CreateEmployee([FromBody] EmployeeModel model)
         {
             try
@@ -122,7 +122,9 @@ namespace Employee.api.Controllers
                 return StatusCode(500, new
                 {
                     message = "Error while creating employee",
-                    error = ex.Message
+                    error = ex.Message,
+                    inner = ex.InnerException?.Message,
+                    inner2 = ex.InnerException?.InnerException?.Message
                 });
             }
         }

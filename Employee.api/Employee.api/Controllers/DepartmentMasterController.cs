@@ -25,7 +25,7 @@ namespace Employee.api.Controllers
         }
 
         //Add API called to add the department details
-       [HttpPost("AddDepartment")]
+        [HttpPost("AddDepartment")]
         public IActionResult AddDepartment([FromBody] Department department)
         {
             if (department == null)
@@ -36,7 +36,7 @@ namespace Employee.api.Controllers
             _Context.Department.Add(department);
             _Context.SaveChanges();
 
-            return CreatedAtAction(nameof(GetDepartments), new { id = department.Id }, department);
+            return CreatedAtAction(nameof(GetDepartments), new { id = department.departmentId }, department); // ← .departmentId not .Id
         }
 
 
@@ -44,7 +44,7 @@ namespace Employee.api.Controllers
         [HttpPut("UpdateDepartment/{id}")]
         public IActionResult UpdateDepartment(int id, [FromBody] Department department)
         {
-            if (department == null || department.Id != id)
+            if (department == null || department.departmentId != id)  // ← .departmentId not .Id
             {
                 return BadRequest();
             }
@@ -55,8 +55,7 @@ namespace Employee.api.Controllers
                 return NotFound();
             }
 
-            existingDepartment.Name = department.Name;
-            //existingDepartment.Description = department.Description;
+            existingDepartment.departmentName = department.departmentName;
 
             _Context.Department.Update(existingDepartment);
             _Context.SaveChanges();
